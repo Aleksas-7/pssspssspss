@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    min-height: 100vh;
+}
+
+#left-for-big {
+    background-color: #eeeeee;
+    min-height: 100vh;
+}
+
+#middle-for-big {
+    background-color: white;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+#right-for-big {
+    background-color: #eeeeee;
+    min-height: 100vh;
+}

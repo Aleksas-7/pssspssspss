@@ -1,0 +1,7 @@
+
+# Python virtual environments
+venv/
+
+# IDE settings
+.vscode/
+
