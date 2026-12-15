@@ -1,28 +1,429 @@
+
+:root {
+    --reader-font-size: 20px;
+
+    --background: #eae8e2;
+    --paper: #fffefa;
+    --text: #282828;
+    --muted: #888;
+    --border: #e5e2dc;
+}
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-
 body {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    margin: 0;
     min-height: 100vh;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: Georgia, serif;
 }
 
-#left-for-big {
-    background-color: #eeeeee;
-    min-height: 100vh;
+button,
+input,
+select {
+    font: inherit;
 }
 
-#middle-for-big {
-    background-color: white;
+[hidden] {
+    display: none !important;
+}
+
+
+/* --------------------------------
+   APPLICATION
+-------------------------------- */
+
+.app-container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 30px;
-    min-height: 100vh;
 }
 
-#right-for-big {
-    background-color: #eeeeee;
-    min-height: 100vh;
+
+/* --------------------------------
+   UPLOAD SCREEN
+-------------------------------- */
+
+.upload-window {
+    width: min(600px, 90vw);
+
+    padding: 50px;
+
+    background: var(--paper);
+
+    border-radius: 12px;
+
+    box-shadow: 0 10px 40px #0000000d;
+}
+
+h1 {
+    text-align: center;
+
+    font-size: 36px;
+    font-weight: normal;
+}
+
+.subtitle {
+    text-align: center;
+
+    color: var(--muted);
+
+    margin-bottom: 40px;
+}
+
+
+/* --------------------------------
+   PDF UPLOAD
+-------------------------------- */
+
+.upload-box {
+    border: 2px dashed #bbb;
+    border-radius: 10px;
+
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    border-color: #555;
+    background: #f8f7f3;
+}
+
+.upload-icon {
+    font-size: 35px;
+}
+
+.upload-box span:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* --------------------------------
+   SETTINGS
+-------------------------------- */
+
+.settings {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.setting {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.setting label {
+    font-size: 14px;
+}
+
+.setting select {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: white;
+    color: var(--text);
+}
+
+.setting input {
+    width: 100%;
+    cursor: pointer;
+}
+
+#text-size-value {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#upload-status {
+    min-height: 20px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* --------------------------------
+   READER WINDOW
+-------------------------------- */
+
+#reader-screen {
+    width: min(1200px, 100%);
+    height: calc(100vh - 60px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--paper);
+
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* --------------------------------
+   READER HEADER
+-------------------------------- */
+
+.reader-header {
+    min-height: 60px;
+
+    padding: 0 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--paper);
+
+    border-bottom: 1px solid #eee;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reader-header button {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    padding: 8px 13px;
+
+    background: transparent;
+
+    color: #555;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.reader-header button:hover {
+    background: #f4f2ed;
+    border-color: #aaa;
+}
+
+#save-button {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+#save-button:hover {
+    background: #555;
+}
+
+
+/* --------------------------------
+   READING AREA
+-------------------------------- */
+
+.reader-container {
+    flex: 1;
+    min-height: 0;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+#reader-page {
+    width: min(750px, 85%);
+    height: 100%;
+
+    padding: 45px 55px;
+
+    overflow-y: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#page-content {
+    width: 100%;
+    max-width: 650px;
+
+    margin: auto;
+}
+
+
+/* --------------------------------
+   TEXT PAGES
+-------------------------------- */
+
+.text-page {
+    font-family: Georgia, serif;
+
+    font-size: var(--reader-font-size);
+    line-height: 1.85;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    color: var(--text);
+
+    text-align: left;
+}
+
+
+/* --------------------------------
+   IMAGE PAGES
+-------------------------------- */
+
+.image-page {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    margin: auto;
+}
+
+
+/* --------------------------------
+   NAVIGATION ZONES
+-------------------------------- */
+
+.navigation-zone {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 15%;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 2;
+
+    transition: background 0.15s;
+}
+
+.navigation-zone:hover {
+    background: #00000005;
+}
+
+.left-zone {
+    left: 0;
+}
+
+.right-zone {
+    right: 0;
+}
+
+
+/* --------------------------------
+   READER FOOTER
+-------------------------------- */
+
+.reader-footer {
+    min-height: 50px;
+
+    padding: 0 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--paper);
+
+    border-top: 1px solid #eee;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* --------------------------------
+   MOBILE
+-------------------------------- */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        padding: 0;
+    }
+
+    .upload-window {
+        width: 100%;
+        min-height: 100vh;
+
+        padding: 30px 24px;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #reader-screen {
+        width: 100%;
+        height: 100dvh;
+
+        border-radius: 0;
+    }
+
+    .reader-header {
+        min-height: 55px;
+        padding: 0 12px;
+    }
+
+    .reader-header button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    #reader-page {
+        width: 100%;
+        padding: 25px 35px;
+    }
+
+    .navigation-zone {
+        width: 10%;
+    }
+
+    .reader-footer {
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
 }

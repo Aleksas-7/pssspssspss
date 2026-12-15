@@ -1,0 +1,11 @@
+
+packages = ["pypdf"]
+
+[[fetch]]
+files = [
+    "./cod/__init__.py",
+    "./cod/models.py",
+    "./cod/page_builder.py",
+    "./cod/pdf_reader.py",
+    "./cod/progress.py"
+]

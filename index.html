@@ -1,31 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#eae8e2">
+
     <title>PsssPsssPss</title>
 
-    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
-    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+    <link rel="stylesheet"
+          href="https://pyscript.net/releases/2026.7.3/core.css">
 
-    <link rel="stylesheet" href="style/style.css">
+    <script type="module"
+            src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+
+    <link rel="stylesheet" href="./style/style.css">
 </head>
+
 <body>
-    <div id="left-for-big"></div>
 
-    <div id="middle-for-big">
+    <!-- TOP TRANSLATION POPUP / BUTTON -->
 
-        <label>Hello, im test label</label><br>
-        <input type="text" id="label"><br>
-        <div id="output"></div>
-
-        <button id="my-button">Here i am!</button>
+    <div
+        id="translation-popup"
+        hidden
+        style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 9999; max-width: 90vw; background: #222; color: #fff; padding: 10px 16px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); font-size: 15px; line-height: 1.4; display: none; align-items: center; gap: 10px;">
+        <button
+            id="translate-popup-btn"
+            type="button"
+            style="background: #fff; color: #222; border: none; border-radius: 6px; padding: 6px 14px; font-size: 14px; font-weight: 600; cursor: pointer;">
+            Translate
+        </button>
+        <div id="translation-text" hidden style="max-width: 65vw; word-break: break-word;"></div>
+        <button
+            id="copy-translation-btn"
+            type="button"
+            hidden
+            title="Copy translation"
+            style="background: #3a3a3a; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;">
+            Copy
+        </button>
+        <button
+            id="close-translation-btn"
+            type="button"
+            title="Dismiss"
+            aria-label="Dismiss translation popup"
+            style="background: transparent; color: #ccc; border: none; font-size: 18px; line-height: 1; padding: 2px 6px; cursor: pointer;">
+            ×
+        </button>
     </div>
 
+    <main class="app-container">
 
-    <div id="right-for-big"></div>
+        <!-- UPLOAD SCREEN -->
 
-    <script type="py" config="setsOfIngs\conf.json" src="./cod/main.py"></script>
-    
+        <section id="upload-screen">
+
+            <div class="upload-window">
+
+                <h1>PsssPsssPss</h1>
+
+                <p class="subtitle">
+                    Your personal reading space.
+                </p>
+
+                <label for="pdf-upload" id="upload-box" class="upload-box disabled" aria-disabled="true">
+
+                    <span class="upload-icon">⏳</span>
+
+                    <strong id="upload-label-title">Loading reader...</strong>
+
+                    <span id="upload-label-sub">
+                        Please wait while Python initializes
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="pdf-upload"
+                    accept=".pdf,application/pdf"
+                    disabled
+                    hidden
+                >
+
+                <div class="settings">
+
+                    <div class="setting">
+                        <label for="original-language">
+                            Original language
+                        </label>
+
+                        <select id="original-language">
+                            <option value="auto">Auto detect (uses EN fallback)</option>
+                            <option value="en">English</option>
+                            <option value="lt">Lithuanian</option>
+                            <option value="de">German</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="ru">Russian</option>
+                        </select>
+                    </div>
+
+                    <div class="setting">
+                        <label for="target-language">
+                            Target language
+                        </label>
+
+                        <select id="target-language">
+                            <option value="en">English</option>
+                            <option value="lt">Lithuanian</option>
+                            <option value="de">German</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="ru">Russian</option>
+                        </select>
+                    </div>
+
+                    <div class="setting">
+                        <label for="text-size">
+                            Text size
+                        </label>
+
+                        <input
+                            type="range"
+                            id="text-size"
+                            min="14"
+                            max="32"
+                            value="20"
+                        >
+
+                        <span id="text-size-value">20 px</span>
+                    </div>
+
+                </div>
+
+                <!-- SAVED DOCUMENTS QUICK-LIST -->
+
+                <div id="saved-docs-section" hidden style="margin-top: 18px; text-align: left;">
+                    <div style="font-size: 13px; font-weight: 600; opacity: 0.75; margin-bottom: 8px;">
+                        Saved reading positions
+                    </div>
+                    <div id="saved-docs-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+
+                <p id="upload-status"></p>
+                <pre id="html-console" style="max-height: 180px; overflow-y: auto; font-size: 12px; background: #f4f2ed; padding: 10px; border-radius: 6px;"></pre>
+
+            </div>
+
+        </section>
+
+
+        <!-- READER SCREEN (PURE SCROLLING) -->
+
+        <section id="reader-screen" hidden>
+
+            <header class="reader-header">
+
+                <button id="back-button">
+                    ← Documents
+                </button>
+
+                <span id="scroll-status">Scroll mode</span>
+
+                <span id="page-type"></span>
+
+            </header>
+
+
+            <div class="reader-container" style="overflow-y: auto; max-height: 82vh;">
+
+                <article id="reader-page">
+
+                    <div id="page-content"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script type="py" src="./cod/main.py" config="./pyscript.toml"></script>
+
 </body>
+
 </html>
