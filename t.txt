@@ -1,4 +1,0 @@
-
-# 1 The 'Choose a pdf' should be only available after pyscript has finished loading.
-# 2 The saving of reading position need to be remade into saving 100 char of the readers current position on window.localstorage with pdf name, then when the pdf is loaded open at page with those chars. Do the save at every page turn.
-# 3 Add the ability that when text is selected it automaticaly shows its translation by having a popup at the top of the screen. Use MyMemory Translation API. Add a short delay (e.g., 150–300 ms) or require at least 1–2 characters so casual clicks don't fire unnecessary requests.
