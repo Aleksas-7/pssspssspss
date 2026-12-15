@@ -15,6 +15,7 @@ from cod.pdf_reader import PDFReader
 
 ORIG_LANG_STORAGE_KEY = "pssspssspss_orig_lang"
 TGT_LANG_STORAGE_KEY = "pssspssspss_tgt_lang"
+EMAIL_STORAGE_KEY = "pssspssspss_mymemory_email"
 POS_PREFIX = "pssspssspss_pos::"
 
 
@@ -27,6 +28,7 @@ class ReaderApp:
 
         self.original_language = "auto"
         self.target_language = "en"
+        self.mymemory_email = ""
         self.text_size = 20
         self.file_name = "document.pdf"
 
@@ -46,6 +48,7 @@ class ReaderApp:
         self.upload_status = document.getElementById("upload-status")
         self.saved_docs_section = document.getElementById("saved-docs-section")
         self.saved_docs_list = document.getElementById("saved-docs-list")
+        self.email_input = document.getElementById("mymemory-email")
 
         self.translation_popup = document.getElementById("translation-popup")
         self.translate_btn = document.getElementById("translate-popup-btn")
@@ -54,6 +57,7 @@ class ReaderApp:
         self.close_btn = document.getElementById("close-translation-btn")
 
         self.restore_languages()
+        self.restore_email()
         self.enable_upload()
         self.render_saved_documents()
 
@@ -282,7 +286,7 @@ class ReaderApp:
         self.page_type.textContent = f"{len(self.reader_pages)} sections"
 
     # --------------------------------------------------
-    # TEXT SIZE & LANGUAGES
+    # TEXT SIZE, LANGUAGES & MYMEMORY EMAIL
     # --------------------------------------------------
 
     def update_text_size(self, value=None):
@@ -331,6 +335,18 @@ class ReaderApp:
             self.target_language = tgt_select.value
 
         self.save_languages()
+
+    def restore_email(self):
+        saved_email = window.localStorage.getItem(EMAIL_STORAGE_KEY) or ""
+        self.mymemory_email = saved_email.strip()
+        if self.email_input:
+            self.email_input.value = self.mymemory_email
+
+    def update_email(self, value=None):
+        raw = value if value is not None else (self.email_input.value if self.email_input else "")
+        cleaned = (raw or "").strip()
+        self.mymemory_email = cleaned
+        window.localStorage.setItem(EMAIL_STORAGE_KEY, cleaned)
 
     # --------------------------------------------------
     # SELECTION & TRANSLATE POPUP
@@ -431,6 +447,8 @@ class ReaderApp:
         query = quote(text[:500])
         langpair = quote(f"{src}|{tgt}")
         url = f"https://api.mymemory.translated.net/get?q={query}&langpair={langpair}"
+        if self.mymemory_email and "@" in self.mymemory_email:
+            url += f"&de={quote(self.mymemory_email)}"
 
         try:
             response = await fetch(url)
@@ -502,6 +520,11 @@ def original_language_handler(event):
 @when("change", "#target-language")
 def target_language_handler(event):
     app.update_languages()
+
+
+@when("input", "#mymemory-email")
+def email_input_handler(event):
+    app.update_email(event.target.value)
 
 
 @when("selectionchange", document)
